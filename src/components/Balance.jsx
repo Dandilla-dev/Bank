@@ -1,8 +1,7 @@
-import {store} from "../configureStore/store.js";
-import {useSyncExternalStore} from "react";
+import {useSelector} from "react-redux";
 
 const Balance = () => {
-    const {balance} = useSyncExternalStore(store.subscribe, store.getState);
+    const balance = useSelector(state => state.balance);
 
     return (
         <div>
