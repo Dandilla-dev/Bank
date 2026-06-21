@@ -1,7 +1,7 @@
 import {useState} from "react";
-import {deposit, withdraw} from "../actions/accountActions.js";
 import {useDispatch} from "react-redux";
-import {fetchQuote} from "../actions/quoteActions.js";
+import {fetchQuote} from "../features/api/quoteApi.js";
+import {deposit, withdraw} from "../features/balance/balanceSlice.js";
 
 const Operation = () => {
     const [sum, setSum] = useState(0);
