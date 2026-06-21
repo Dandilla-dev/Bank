@@ -1,11 +1,23 @@
 import {useState} from "react";
 import {deposit, withdraw} from "../actions/accountActions.js";
 import {useDispatch} from "react-redux";
+import {putQuote} from "../actions/quoteAction.js";
 
 const Operation = () => {
     const[sum, setSum] = useState(0);
     const dispatch = useDispatch();
+    dispatch(putQuote('Fetching quote...'));
+    const fetchQuote = () => {
+        fetch('https://api.gameofthronesquotes.xyz/v1/random')
+            .then(responce => responce.json())
+            .then(data => dispatch(putQuote(data.sentence)))
+            .catch(error => {
+                console.error(error);
+                dispatch(putQuote('Error fetching quote'));
+            });
+    }
     return (
+        <>
         <div className={'flex justify-center'}>
             <button
                 className={'bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg'}
@@ -21,6 +33,12 @@ const Operation = () => {
                 className={'bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg'}
                 onClick={() => dispatch(deposit(sum))}>Deposit</button>
         </div>
+        <div className={'flex justify-center mt-2'}>
+            <button
+                onClick={fetchQuote}
+                className = {'bg-blue-300 hover:bg-blue-500 text-white font-bold py-2 px-9 rounded-lg'}>Get Quote</button>
+        </div>
+    </>
     );
 };
 
